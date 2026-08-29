@@ -1,0 +1,16 @@
+id: H000118
+slug: method-of-loci-context-binding-task
+title: Method-of-Loci Context Binding Task
+acquisition: behavior
+variant: html
+license: MIT
+language: Chinese
+canonical: false
+cognitive_domain: [episodic-memory, context-binding, ordered-recall, mnemonic-strategy]
+maturity: smoke_tested
+version: {release_tag: v0.1.0}
+contracts: {taps: v0.2.0}
+runtime: {profile: web}
+evidence:
+  - https://doi.org/10.1038/s41467-026-71428-6
+maintainer: [TaskBeacon]

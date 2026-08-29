@@ -1,0 +1,213 @@
+subinfo_fields:
+  - name: subject_id
+    type: int
+    constraints: {min: 101, max: 999, digits: 3}
+  - name: age
+    type: int
+    constraints: {min: 18, max: 80}
+  - name: gender
+    type: choice
+    choices: [Male, Female, Other]
+
+subinfo_mapping:
+  subject_id: 被试号
+  age: 年龄
+  gender: 性别
+  Male: 男
+  Female: 女
+  Other: 其他
+  Participant Information: 被试信息
+  registration_failed: 注册失败
+  registration_successful: 注册成功
+  invalid_input: "字段 {field} 输入无效"
+
+window:
+  size: [1280, 720]
+  units: pix
+  screen: 0
+  bg_color: "#F5F4F0"
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+
+task:
+  task_name: Method-of-Loci Context Binding Task
+  save_path: ./outputs/web
+  language: Chinese
+  voice_name: zh-CN-YunyangNeural
+  voice_enabled: false
+  total_blocks: 3
+  total_trials: 60
+  trial_per_block: 20
+  trials_per_block: 20
+  loci_count: 20
+  conditions: [method_of_loci]
+  condition_weights: null
+  continue_key: space
+  submit_key: return
+  key_list: [space, return]
+  seed_mode: same_within_sub
+  overall_seed: 112119
+  delta: 0.0
+  phase_order: [locus_setup, route_review, encoding_word, encoding_fixation, recall_item, association_report, summary]
+  suggested_loci:
+    - 家门
+    - 玄关
+    - 鞋柜
+    - 衣帽架
+    - 客厅沙发
+    - 茶几
+    - 电视
+    - 客厅窗户
+    - 餐桌
+    - 冰箱
+    - 炉灶
+    - 厨房水槽
+    - 走廊
+    - 浴室镜子
+    - 床
+    - 衣柜
+    - 书桌
+    - 书架
+    - 阳台门
+    - 阳台植物
+  items:
+    - {word: ladybug, animacy: animate}
+    - {word: grandfather, animacy: animate}
+    - {word: waterfall, animacy: inanimate}
+    - {word: leopard, animacy: animate}
+    - {word: ketchup, animacy: inanimate}
+    - {word: treadmill, animacy: inanimate}
+    - {word: hummingbird, animacy: animate}
+    - {word: chipmunk, animacy: animate}
+    - {word: baby, animacy: animate}
+    - {word: axe, animacy: inanimate}
+    - {word: cabdriver, animacy: animate}
+    - {word: mirror, animacy: inanimate}
+    - {word: cheerleader, animacy: animate}
+    - {word: snowball, animacy: inanimate}
+    - {word: hair, animacy: inanimate}
+    - {word: porcupine, animacy: animate}
+    - {word: passport, animacy: inanimate}
+    - {word: knight, animacy: animate}
+    - {word: necklace, animacy: inanimate}
+    - {word: microscope, animacy: inanimate}
+
+timing:
+  setup_response_window_s: 60.0
+  encoding_word_duration_s: 12.0
+  encoding_fixation_duration_s: 1.0
+  recall_response_window_s: 60.0
+  association_response_window_s: 60.0
+
+stimuli:
+  instruction_overview:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      地点法情境绑定任务
+
+      你将先建立一条由熟悉地点组成的固定路线，然后按路线顺序学习英文词。
+      学习每个词时，请在脑中让词所指的事物与当前地点发生夸张、具体而有动作的互动。
+      最后沿同一路线依次回忆词语，并简述你想象的互动。
+
+      按【空格键】继续。
+    color: "#171717"
+    height: 28
+    pos: [0, 0]
+  instruction_locus_setup:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      建立地点路线
+
+      接下来依次确认 {count} 个地点。输入框中已有家庭路线示例；如果某个地点对你不熟悉，请改成你能清楚想象的具体位置或物体。
+      地点应彼此不同，并能按自然行走顺序串联。输入完成后按【回车键】提交。
+
+      按【空格键】开始。
+    color: "#171717"
+    height: 27
+    pos: [0, 0]
+  locus_setup_heading: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "地点 {position} / {total}", color: "#1D4ED8", height: 32, pos: [0, 250]}
+  locus_setup_prompt: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "确认或修改这个熟悉地点", color: "#171717", height: 28, pos: [0, 130]}
+  locus_entry: {type: textbox, text: "{locus}", editable: true, maxLength: 40, font: "SimHei, Microsoft YaHei, sans-serif", letterHeight: 32, size: [720, 82], pos: [0, -20], color: "#111827", borderColor: "#6B7280", fillColor: "#FFFFFF", borderWidth: 2, alignment: center}
+  locus_setup_hint: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "按【回车键】保存并进入下一个地点", color: "#4B5563", height: 23, pos: [0, -145]}
+  route_review_heading: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "你的地点路线", color: "#1D4ED8", height: 34, pos: [0, 290]}
+  route_review_left: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "{left_loci}", color: "#171717", height: 24, pos: [-300, -5], alignment: left}
+  route_review_right: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "{right_loci}", color: "#171717", height: 24, pos: [300, -5], alignment: left}
+  route_review_hint: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "请在脑中按顺序走完路线；准备好后按【空格键】", color: "#4B5563", height: 23, pos: [0, -315]}
+  instruction_encoding:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      互动意象编码
+
+      将依次呈现 {count} 个英文词。每个词出现 12 秒，随后出现 1 秒“＋”。
+      从第一个地点开始，每出现一个词就在脑中前进到下一个地点，让词与该地点发生鲜明、夸张、有动作的互动。
+      屏幕不会显示地点名称；请始终遵循刚才确认的路线顺序。此阶段无需按键。
+
+      按【空格键】开始。
+    color: "#171717"
+    height: 27
+    pos: [0, 0]
+  encoding_position: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "地点 {position} / {total}", color: "#6B7280", height: 25, pos: [0, 180]}
+  encoding_word: {type: text, font: Arial, text: "{word}", color: "#111827", height: 62, pos: [0, 10]}
+  encoding_imagery_reminder: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "让这个事物与当前地点发生具体互动", color: "#1D4ED8", height: 25, pos: [0, -190]}
+  fixation: {type: text, font: Arial, text: "+", color: "#171717", height: 48, pos: [0, 0]}
+  instruction_retrieval:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      按地点顺序回忆
+
+      接下来会按原顺序显示每个地点。请先输入与该地点结合的英文词，再用一句话简述你想象的互动。
+      不确定时也请尽量作答；想不起来可直接提交空白。每个输入页面最多 60 秒。
+
+      按【空格键】开始回忆 {count} 个地点。
+    color: "#171717"
+    height: 27
+    pos: [0, 0]
+  recall_heading: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "地点 {position} / {total}　{locus}", color: "#1D4ED8", height: 32, pos: [0, 190]}
+  recall_prompt: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "这个地点与哪个英文词结合？", color: "#171717", height: 28, pos: [0, 90]}
+  recall_entry: {type: textbox, text: "", editable: true, placeholder: "type the English word", maxLength: 32, font: Arial, letterHeight: 34, size: [720, 82], pos: [0, -15], color: "#111827", borderColor: "#6B7280", fillColor: "#FFFFFF", borderWidth: 2, alignment: center}
+  recall_hint: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "输入词语后按【回车键】提交；想不起来可直接提交", color: "#4B5563", height: 23, pos: [0, -145]}
+  association_heading: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "地点 {position} / {total}　{locus}", color: "#1D4ED8", height: 31, pos: [0, 210]}
+  association_prompt: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "请用一句话描述你在这个地点想象的互动", color: "#171717", height: 27, pos: [0, 105]}
+  association_entry: {type: textbox, text: "", editable: true, placeholder: "描述互动意象", maxLength: 200, font: "SimHei, Microsoft YaHei, sans-serif", letterHeight: 27, size: [800, 150], pos: [0, -25], color: "#111827", borderColor: "#6B7280", fillColor: "#FFFFFF", borderWidth: 2, alignment: left}
+  association_hint: {type: text, font: "SimHei, Microsoft YaHei, sans-serif", text: "完成后按【回车键】提交", color: "#4B5563", height: 23, pos: [0, -175]}
+  summary:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      任务结束
+
+      地点与词严格匹配：{strict_count} / {total}（{strict_rate}）
+      按论文序列规则计分：{ordered_count} / {total}（{ordered_rate}）
+
+      第一项要求词回到原来的地点；第二项反映回忆出的词是否总体保持学习顺序。
+      感谢参与。按【空格键】退出。
+    color: "#171717"
+    height: 28
+    pos: [0, 0]
+
+triggers:
+  map:
+    exp_onset: 1
+    exp_end: 2
+    block_onset: 10
+    block_end: 19
+    locus_setup_onset: 20
+    locus_setup_submit: 21
+    locus_setup_timeout: 22
+    encoding_word_onset: 30
+    encoding_fixation_onset: 31
+    recall_item_onset: 40
+    recall_submit: 41
+    recall_timeout: 42
+    association_report_onset: 50
+    association_submit: 51
+    association_timeout: 52
+    summary_onset: 60
+  driver: {type: browser_event}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}
