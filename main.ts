@@ -6,6 +6,7 @@ import {
   mountTaskApp,
   parsePsyflowConfig,
   reset_trial_counter,
+  next_trial_id,
   set_trial_context,
   type CompiledTrial,
   type ReducedTrialRow
@@ -97,7 +98,7 @@ function compileSpec(
   targetWords: string[]
 ): CompiledTrial {
   const trial = new TrialBuilder({
-    trial_id: `${spec.stage}_${spec.pair_id}`,
+    trial_id: next_trial_id(),
     block_id: blockId,
     trial_index: trialIndex,
     condition: spec.condition_id
@@ -128,12 +129,28 @@ function summaryValues(rows: ReducedTrialRow[]) {
   };
 }
 
-function buildTrials(settings: SettingsView, stimBank: StimBank): CompiledTrial[] {
+export function buildTrials(source: SettingsView, stimBank: StimBank): CompiledTrial[] {
+  const demo = source.preview_mode === "demo";
+  const expected = {total_blocks: 3, total_trials: 60, loci_count: 20, overall_seed: 112119,
+    continue_key: "space", submit_key: "return", encoding_word_duration_s: 12,
+    encoding_fixation_duration_s: 1, setup_response_window_s: 60, recall_response_window_s: 60,
+    association_response_window_s: 60};
+  if (Object.entries(expected).some(([key, value]) => source[key] !== value)) {
+    throw new Error("Unexpected method of loci research settings");
+  }
+  const settings = Object.assign(Object.create(Object.getPrototypeOf(source)), source, demo ? {
+    total_trials: 12, loci_count: 4, trial_per_block: 4, trials_per_block: 4,
+    encoding_word_duration_s: 1, encoding_fixation_duration_s: 0.25,
+    setup_response_window_s: 5, recall_response_window_s: 5, association_response_window_s: 5
+  } : {}) as SettingsView;
+  settings.block_seed = [112119, 113128, 114137];
   reset_trial_counter();
   const triggers = triggerMap(settings);
   const count = Number(settings.loci_count);
   const loci = parseLoci(settings.suggested_loci);
   const items = parseItems(settings.items);
+  if (loci.length !== 20 || new Set(loci).size !== 20 || items.length !== 20 ||
+      new Set(items.map(item => item.word)).size !== 20) throw new Error("Expected distinct loci and words");
   const setup = buildSetupSchedule(loci, count);
   const encoding = buildPairSchedule("encoding", loci, items, count);
   const retrieval = buildPairSchedule("retrieval", loci, items, count);
@@ -182,7 +199,7 @@ function buildTrials(settings: SettingsView, stimBank: StimBank): CompiledTrial[
   }
 
   trials.push(
-    waitScreen(stimBank, "instruction_encoding", "instruction_encoding", index++, { count }),
+    waitScreen(stimBank, "instruction_encoding", "instruction_encoding", index++, { count, word_seconds: settings.encoding_word_duration_s, fixation_seconds: settings.encoding_fixation_duration_s }),
     markerTrial("encoding_start", triggers.block_onset, index++)
   );
   encoding.forEach((spec) => trials.push(
@@ -190,7 +207,7 @@ function buildTrials(settings: SettingsView, stimBank: StimBank): CompiledTrial[
   ));
   trials.push(
     markerTrial("encoding_end", triggers.block_end, index++),
-    waitScreen(stimBank, "instruction_retrieval", "instruction_retrieval", index++, { count }),
+    waitScreen(stimBank, "instruction_retrieval", "instruction_retrieval", index++, { count, response_limit: settings.recall_response_window_s }),
     markerTrial("retrieval_start", triggers.block_onset, index++)
   );
   retrieval.forEach((spec) => trials.push(

@@ -69,3 +69,14 @@ describe("H000118 Method-of-Loci logic", () => {
     });
   });
 });
+
+it("ignores unsubmitted drafts when scoring current and later retrievals", () => {
+  const targets = items.map(item => item.word);
+  const result = scoreRecall("ladybug", "ladybug", targets, [], true);
+  expect(result).toMatchObject({ strict_correct: false, response_category: "omission",
+    serial_order_correct: false, recognized_serial_position: null });
+  const later = scoreRecall("ladybug", "grandfather", targets, [
+    { ...result, stage: "retrieval", recall_response: "ladybug", recall_timeout: true }
+  ]);
+  expect(later).toMatchObject({ duplicate_response: false, serial_order_correct: true });
+});

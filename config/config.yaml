@@ -46,7 +46,7 @@ task:
   continue_key: space
   submit_key: return
   key_list: [space, return]
-  seed_mode: same_within_sub
+  seed_mode: same_across_sub
   overall_seed: 112119
   delta: 0.0
   phase_order: [locus_setup, route_review, encoding_word, encoding_fixation, recall_item, association_report, summary]
@@ -122,7 +122,8 @@ stimuli:
       建立地点路线
 
       接下来依次确认 {count} 个地点。输入框中已有家庭路线示例；如果某个地点对你不熟悉，请改成你能清楚想象的具体位置或物体。
-      地点应彼此不同，并能按自然行走顺序串联。输入完成后按【回车键】提交。
+      地点应彼此不同，能按自然行走顺序串联。请勿填写真实地址或姓名。
+      按【回车键】提交。空白或超时将使用原建议地点。
 
       按【空格键】开始。
     color: "#171717"
@@ -142,7 +143,7 @@ stimuli:
     text: |
       互动意象编码
 
-      将依次呈现 {count} 个英文词。每个词出现 12 秒，随后出现 1 秒“＋”。
+      将依次呈现 {count} 个英文词。每个词出现 {word_seconds} 秒，随后出现 {fixation_seconds} 秒“＋”。
       从第一个地点开始，每出现一个词就在脑中前进到下一个地点，让词与该地点发生鲜明、夸张、有动作的互动。
       屏幕不会显示地点名称；请始终遵循刚才确认的路线顺序。此阶段无需按键。
 
@@ -161,7 +162,7 @@ stimuli:
       按地点顺序回忆
 
       接下来会按原顺序显示每个地点。请先输入与该地点结合的英文词，再用一句话简述你想象的互动。
-      不确定时也请尽量作答；想不起来可直接提交空白。每个输入页面最多 60 秒。
+      不确定时也请尽量作答；想不起来可直接提交空白。每页最多 {response_limit} 秒。超时草稿会保存，但不计分。
 
       按【空格键】开始回忆 {count} 个地点。
     color: "#171717"

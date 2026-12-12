@@ -62,6 +62,11 @@ export function runTrial(
 ) {
   const { settings, stimBank, block_id: blockId, block_idx: blockIdx, target_words: targetWords } = options;
   const triggers = triggerMap(settings);
+  const demo = settings.preview_mode === "demo";
+  trial.setTrialState("subject_id", settings.subject_id);
+  trial.setTrialState("run_mode", demo ? "demo" : "human");
+  trial.setTrialState("synthetic_fixture", demo);
+  trial.setTrialState("schedule_seed", settings.block_seed[blockIdx]);
   const submitKey = String(settings.submit_key ?? "return").trim().toLowerCase() || "return";
 
   if (spec.stage === "locus_setup") {
@@ -97,7 +102,7 @@ export function runTrial(
         serial_position: spec.serial_position,
         total_pairs: spec.total_pairs,
         suggested_locus: spec.locus,
-        locus_text: responseText || spec.locus,
+        locus_text: responseKey === submitKey && !state.timeout_triggered && responseText ? responseText : spec.locus,
         response_key: responseKey,
         response_rt: typeof state.rt === "number" ? state.rt : null,
         timed_out: state.timeout_triggered === true || !responseKey
@@ -185,7 +190,9 @@ export function runTrial(
       const associationKey = normalizeReturn(associationState.response, submitKey);
       const recallText = String(recallState.response_text ?? "").trim();
       const associationText = String(associationState.response_text ?? "").trim();
-      const scoring = scoreRecall(recallText, spec.word, targetWords, runtime.getReducedRows());
+      const recallTimeout = recallState.timeout_triggered === true || recallKey !== submitKey;
+      const associationTimeout = associationState.timeout_triggered === true || associationKey !== submitKey;
+      const scoring = scoreRecall(recallText, spec.word, targetWords, runtime.getReducedRows(), recallTimeout);
       const row = {
         stage: "retrieval",
         pair_id: spec.pair_id,
@@ -199,13 +206,13 @@ export function runTrial(
         recall_response_key: recallKey,
         recall_response: recallText,
         recall_rt: typeof recallState.rt === "number" ? recallState.rt : null,
-        recall_timeout: recallState.timeout_triggered === true || !recallKey,
+        recall_timeout: recallTimeout,
         ...scoring,
         association_key: associationKey,
         association_report: associationText,
         association_rt: typeof associationState.rt === "number" ? associationState.rt : null,
-        association_timeout: associationState.timeout_triggered === true || !associationKey,
-        association_completed: associationText.length > 0
+        association_timeout: associationTimeout,
+        association_completed: !associationTimeout && associationText.length > 0
       };
       Object.entries(row).forEach(([key, value]) => helpers.setTrialState(key, value));
     });

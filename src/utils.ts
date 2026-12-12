@@ -135,13 +135,14 @@ export function scoreRecall(
   response: unknown,
   target: string,
   targetWords: string[],
-  priorRows: ReducedTrialRow[]
+  priorRows: ReducedTrialRow[],
+  timedOut = false
 ) {
-  const normalized = normalizeWord(response);
+  const normalized = timedOut ? "" : normalizeWord(response);
   const normalizedTargets = targetWords.map(normalizeWord);
   const foundIndex = normalized ? normalizedTargets.indexOf(normalized) : -1;
   const recognizedPosition = foundIndex >= 0 ? foundIndex + 1 : null;
-  const retrievalRows = priorRows.filter((row) => row.stage === "retrieval");
+  const retrievalRows = priorRows.filter((row) => row.stage === "retrieval" && row.recall_timeout !== true);
   const duplicate = Boolean(normalized && retrievalRows.some(
     (row) => normalizeWord(row.recall_response) === normalized
   ));

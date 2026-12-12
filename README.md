@@ -34,3 +34,11 @@ Huang et al. (2026), “Hippocampal representations of schemas and item-context 
 ## License
 
 MIT.
+
+## Session provenance and timeout handling
+
+Only an explicit diagnostic run uses four pairs. The full session uses 20 pairs, even with a manually entered participant number of 999. Each row identifies the participant, run mode, synthetic status and block seed. Fixed order starts at 112119 with offsets of 1009 per block. No random permutation is applied. Use only verified human sessions for research.
+
+Press Return to commit each entry. An empty or expired setup field selects the original suggested locus. Timed out recall and association text can remain in the export as drafts. A recall draft counts as an omission and cannot create a later duplicate. An association draft cannot earn completion. Keep exports private. Avoid names and addresses. Earlier exports may have credited drafts and require review before pooling.
+
+The reduced export includes setup and retrieval. Filter to retrieval for pair-level analysis. The web demo uses four pairs, one second per word and a quarter second of fixation. Each input window in the demo lasts five seconds.

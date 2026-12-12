@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## Unreleased
+
+### Changed
+- Record session provenance and fixed block seeds. Separate short runs from the research protocol.
+
+### Fixed
+- Fall back to suggested loci at timeout. Ignore drafts in recall scoring, repeated responses and association completion.
+
 ## v0.1.0 - 2026-08-29
 
 ### Added
